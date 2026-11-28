@@ -1,12 +1,9 @@
-require("dotenv").config();
-const mongoose = require("mongoose");
+const { connect } = require("./connect");
 
 (async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log("MongoDB connected:", mongoose.connection.name);
+    const conn = await connect();
+    console.log("MongoDB connected:", conn.name);
     process.exit(0);
   } catch (err) {
     console.error("MongoDB connection failed:", err.message);
